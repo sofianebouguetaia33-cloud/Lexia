@@ -1,0 +1,42 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: lexia_postgres
+    environment:
+      POSTGRES_USER: lexia_admin
+      POSTGRES_PASSWORD: secure_lexia_password_change_me
+      POSTGRES_DB: lexia_prod
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U lexia_admin -d lexia_prod"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  lexia-app:
+    build: .
+    container_name: lexia_app
+    restart: always
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=production
+      - PORT=3000
+      - SQL_HOST=postgres
+      - SQL_PORT=5432
+      - SQL_USER=lexia_admin
+      - SQL_PASSWORD=secure_lexia_password_change_me
+      - SQL_DB_NAME=lexia_prod
+      - GEMINI_API_KEY=${GEMINI_API_KEY:-}
+      - JWT_SECRET=${JWT_SECRET:-super_secret_jwt_key_lexia_2025}
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+volumes:
+  postgres_data:

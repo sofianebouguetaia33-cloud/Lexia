@@ -1,0 +1,8 @@
+{
+  "name": "LEXIA — Assistant Juridique Intelligent",
+  "description": "Assistant juridique intelligent généraliste destiné aux avocats en France : analyse documentaire sourcée, raisonnement juridique contrôlé, recherche multi-branches, rédaction et gestion de dossiers.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

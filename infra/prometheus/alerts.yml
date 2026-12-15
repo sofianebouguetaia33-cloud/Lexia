@@ -1,0 +1,29 @@
+groups:
+  - name: lexia_production_alerts
+    rules:
+      - alert: LexiaBackendDown
+        expr: up{job="lexia-app"} == 0
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: "LEXIA backend instance is down"
+          description: "LEXIA Node.js service has been unreachable for more than 1 minute."
+
+      - alert: LexiaHighErrorRate
+        expr: rate(http_requests_total{status=~"5.."}[5m]) > 0.05
+        for: 2m
+        labels:
+          severity: warning
+        annotations:
+          summary: "LEXIA high HTTP 5xx error rate"
+          description: "HTTP error rate exceeds 5% over the last 5 minutes."
+
+      - alert: LexiaDatabaseHighLatency
+        expr: pg_stat_activity_max_tx_duration > 10
+        for: 2m
+        labels:
+          severity: warning
+        annotations:
+          summary: "PostgreSQL transaction duration is high"
+          description: "Database queries are taking longer than 10 seconds."

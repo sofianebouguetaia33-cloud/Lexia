@@ -1,0 +1,118 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: dark;
+  --lexia-bg: #080b14;
+  --lexia-sidebar: #0d1220;
+  --lexia-card: #121a2b;
+  --lexia-card-hover: #172136;
+  --lexia-border: #243149;
+  --lexia-border-hover: #36496b;
+  --lexia-text: #f1f5f9;
+  --lexia-text-muted: #94a3b8;
+  --lexia-accent: #3b82f6;
+  --lexia-accent-violet: #8b5cf6;
+}
+
+@layer base {
+  html,
+  body {
+    background-color: var(--lexia-bg);
+    color: var(--lexia-text);
+    font-family: "DM Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: "Plus Jakarta Sans", "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  }
+
+  code,
+  pre,
+  .font-mono {
+    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  }
+
+  ::-webkit-scrollbar {
+    width: 7px;
+    height: 7px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #080b14;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #243149;
+    border-radius: 9999px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #36496b;
+  }
+}
+
+.lexia-ambient-glow {
+  background:
+    radial-gradient(640px circle at 50% 18%, rgba(59, 130, 246, 0.11), transparent 62%),
+    radial-gradient(520px circle at 64% 26%, rgba(139, 92, 246, 0.08), transparent 66%);
+}
+
+@keyframes lexiaPulseDot {
+  0%,
+  80%,
+  100% {
+    opacity: 0.35;
+    transform: translateY(0) scale(0.88);
+  }
+  40% {
+    opacity: 1;
+    transform: translateY(-2px) scale(1.06);
+  }
+}
+
+.lexia-dot-1 {
+  animation: lexiaPulseDot 1.2s infinite ease-in-out;
+}
+.lexia-dot-2 {
+  animation: lexiaPulseDot 1.2s infinite ease-in-out 0.16s;
+}
+.lexia-dot-3 {
+  animation: lexiaPulseDot 1.2s infinite ease-in-out 0.32s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lexia-dot-1,
+  .lexia-dot-2,
+  .lexia-dot-3 {
+    animation: none !important;
+  }
+}
+
+@media print {
+  html,
+  body {
+    background: #ffffff !important;
+    color: #0f172a !important;
+    color-scheme: light !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only-report {
+    background: #ffffff !important;
+    color: #0f172a !important;
+    border-color: #cbd5e1 !important;
+    box-shadow: none !important;
+  }
+
+  .print-only-report * {
+    color: #0f172a !important;
+    background-color: transparent !important;
+    border-color: #cbd5e1 !important;
+  }
+}
